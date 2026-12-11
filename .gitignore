@@ -1,4 +1,9 @@
+!*
+
+.pio/
 .vscode/launch.json
 .idea/
 __pycache__/
 *.pyc
+
+include/*_creds.hpp

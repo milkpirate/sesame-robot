@@ -5,7 +5,7 @@
 #include <Wire.h>
 #include <ESP32Servo.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
+#include "oled-compat.h"  // fork: OLED driver shim + WiFi QR overlay (was <Adafruit_SSD1306.h>)
 #include "face-bitmaps.h"
 #include "movement-sequences.h"
 #include "captive-portal.h"
@@ -113,6 +113,8 @@ const int servoPins[8] = {1, 2, 4, 6, 8, 10, 13, 14};
 
 // Subtrim values for each servo (offset in degrees)
 int8_t servoSubtrim[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+
+#include "local-config.h"  // fork: local pins, WiFi, subtrim overrides (keep upstream lines above untouched)
 
 
 // Animation constants
